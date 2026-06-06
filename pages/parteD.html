@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MétodosNúmericos — Inicio</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/parteD.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+<section class="hero-module-a">
+  <div class="hero-module-container">
+    <div class="hero-module-content">
+      <h1 class="hero-module-title">
+        Costo acumulado familiar y pérdida del poder adquisitivo
+      </h1>
+      <p class="hero-module-desc">
+        Esta simulación utiliza los métodos de integración numérica
+        <strong>Trapecio</strong>,
+        <strong>Simpson 1/3</strong> y
+        <strong>Simpson 3/8</strong>
+        para estimar cuánto gasta una familia boliviana durante un mes
+        cuando los precios de los productos básicos aumentan diariamente.
+      </p>
+    </div>
+    <div class="hero-module-image">
+      <img src="../img/pD.jpg" alt="Red de transporte y abastecimiento">
+    </div>
+  </div>
+</section>
+
+<section  class="p-section">
+
+<!-- PARTE 1 -->
+<div class="pd-context-card">
+    <h2 class="pd-title">
+        CONTEXTO DEL PROBLEMA & MODELO MATEMÁTICO
+    </h2>
+    <div class="pd-context">
+        <p>
+            Durante períodos de inflación, los precios de los alimentos básicos
+            aumentan progresivamente, reduciendo el poder adquisitivo de las
+            familias. Aunque los incrementos diarios parezcan pequeños,
+            su acumulación a lo largo del mes genera un impacto significativo
+            en el gasto total.
+        </p>
+        <p>
+            Para analizar este comportamiento se utiliza la Integración Numérica,
+            la cual permite aproximar el área bajo la curva de precios diarios
+            y estimar el costo acumulado de una canasta básica durante un período.
+        </p>
+    </div>
+    <hr>
+    <div class="pd-grid">
+        <!-- MODELO -->
+        <div class="pd-model">
+            <h3>MODELO MATEMÁTICO</h3>
+            <div class="pd-formula">
+                C = ∫ P(t) dt
+            </div>
+            <ul>
+                <li><strong>C</strong> — Costo acumulado total.</li>
+                <li><strong>P(t)</strong> — Precio diario de la canasta básica.</li>
+                <li><strong>t</strong> — Tiempo medido en días.</li>
+                <li><strong>∫</strong> — Área bajo la curva de precios.</li>
+            </ul>
+        </div>
+
+        <!-- VARIABLES -->
+        <div class="pd-variables">
+            <h3>¿QUÉ REPRESENTAN LAS VARIABLES?</h3>
+            <div class="pd-vars-grid">
+                <div class="pd-var">
+                    <h4>C</h4>
+                    <p>Costo acumulado durante el mes.</p>
+                </div>
+                <div class="pd-var">
+                    <h4>P(t)</h4>
+                    <p>Precio de la canasta básica en un día determinado.</p>
+                </div>
+                <div class="pd-var">
+                    <h4>t</h4>
+                    <p>Día del período de análisis.</p>
+                </div>
+                <div class="pd-var">
+                    <h4>a</h4>
+                    <p>Día inicial de integración.</p>
+                </div>
+                <div class="pd-var">
+                    <h4>b</h4>
+                    <p>Día final de integración.</p>
+                </div>
+                <div class="pd-var">
+                    <h4>h</h4>
+                    <p>Tamaño del intervalo utilizado por los métodos numéricos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PARTE 2 -->
+<section class="integration-layout">
+    <!-- PANEL IZQUIERDO -->
+    <div class="integration-method-panel">
+        <h3>INFORMACIÓN DE LOS MÉTODOS DISPONIBLES</h3>
+        <div class="integration-tabs">
+            <button class="integration-btn active" onclick="mostrarIntegracion('trapecio', this)">
+                Trapecio
+            </button>
+            <button class="integration-btn" onclick="mostrarIntegracion('simpson13', this)">
+                Simpson 1/3
+            </button>
+            <button class="integration-btn" onclick="mostrarIntegracion('simpson38', this)">
+                Simpson 3/8
+            </button>
+        </div>
+        <!-- TRAPECIO -->
+        <div id="trapecio" class="integration-content">
+            <div class="integration-formula">
+                I ≈ (h/2)[f(x₀)+2Σf(xᵢ)+f(xₙ)]
+            </div>
+            <p>
+                Aproxima el área bajo la curva mediante trapecios consecutivos.
+                Es un método sencillo y rápido para estimar el gasto acumulado.
+            </p>
+            <div class="integration-algorithm">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Definir intervalo [a,b].</li>
+                    <li>Calcular h=(b-a)/n.</li>
+                    <li>Evaluar los puntos.</li>
+                    <li>Aplicar la fórmula del trapecio.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- SIMPSON 1/3 -->
+        <div id="simpson13" class="integration-content" style="display:none">
+            <div class="integration-formula">
+                I ≈ (h/3)[1,4,2,4,...,1]
+            </div>
+            <p>
+                Utiliza polinomios cuadráticos para obtener una aproximación
+                más precisa del área bajo la curva.
+            </p>
+            <div class="integration-algorithm">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Verificar que n sea par.</li>
+                    <li>Calcular h.</li>
+                    <li>Aplicar pesos 1,4,2,4,...,1.</li>
+                    <li>Multiplicar por h/3.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- SIMPSON 3/8 -->
+        <div id="simpson38" class="integration-content" style="display:none">
+            <div class="integration-formula">
+                I ≈ (3h/8)[1,3,3,2,...,1]
+            </div>
+            <p>
+                Utiliza aproximaciones cúbicas y requiere que el número de
+                intervalos sea múltiplo de tres.
+            </p>
+            <div class="integration-algorithm">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Verificar que n sea múltiplo de 3.</li>
+                    <li>Calcular h.</li>
+                    <li>Aplicar pesos correspondientes.</li>
+                    <li>Multiplicar por 3h/8.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <!-- PANEL DERECHO -->
+    <div class="integration-module-panel">
+        <h2>Algoritmo del Módulo</h2>
+        <ol class="integration-module-list">
+            <li>Introducir datos o seleccionar ejemplo.</li>
+            <li>Agregar productos opcionales.</li>
+            <li>Ejecutar simulación.</li>
+            <li>Calcula el gasto acumulado y otros requerimientos.</li>
+            <li>Genera gráficas comparativas.</li>
+            <li>Aplica Trapecio, Simpson 1/3 y Simpson 3/8.</li>
+            <li>Muestra tablas de resultados.</li>
+            <li>Análisis a preguntas.</li>
+            <li>Presenta conclusiones.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- PARTE 3 -->
+<section class="scenario-box">
+    <h3>Escenario de Simulación</h3>
+    <p>
+        Una familia boliviana compra diariamente productos básicos durante un mes.
+        Debido a la inflación, los precios aumentan gradualmente cada día,
+        afectando el gasto acumulado y el poder adquisitivo familiar.
+    </p>
+
+    <div class="food-cards">
+        <div class="food-card papa">
+            <span class="food-name">Papa (kg)</span>
+            <span class="food-price">8 Bs</span>
+            <span class="food-rate">+1.8% diario</span>
+        </div>
+        <div class="food-card arroz">
+            <span class="food-name">Arroz (kg)</span>
+            <span class="food-price">6.5 Bs</span>
+            <span class="food-rate">+1.2% diario</span>
+        </div>
+        <div class="food-card aceite">
+            <span class="food-name">Aceite (litro)</span>
+            <span class="food-price">12 Bs</span>
+            <span class="food-rate">+2.2% diario</span>
+        </div>
+        <div class="food-card azucar">
+            <span class="food-name">Azúcar (kg)</span>
+            <span class="food-price">5.5 Bs</span>
+            <span class="food-rate">+1.0% diario</span>
+        </div>
+        <div class="food-card carne">
+            <span class="food-name">Carne (kg)</span>
+            <span class="food-price">35 Bs</span>
+            <span class="food-rate">+2.5% diario</span>
+        </div>
+    </div>
+</section>
+
+
+  <!-- FORMULARIO -->
+  <div class="pD-card">
+    <h3>Datos de entrada (Modificable)</h3>
+    <div class="pD-form-grid">
+      <div class="pD-input-group">
+        <label>Días del mes</label>
+        <input id="pD-days"  type="number" value="30" min="4" >
+      </div>
+      <div class="pD-input-group">
+        <label>Salario mensual (Bs)</label>
+        <input id="pD-salario" type="number" value="4500" >
+      </div>
+    </div>
+
+    <h4 class="pD-table-title">
+      Productos de la canasta básica
+    </h4>
+    <div class="table-responsive">
+      <table id="pD-product-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio Inicial (Bs)</th>
+            <th>Crecimiento (%)</th>
+            <th>Cantidad/Día</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+
+    <div class="pD-actions">
+      <button id="pD-add-product" class="btn-outline">
+        Agregar producto
+      </button>
+      <button id="pD-reset" class="btn-outline">
+        Restaurar ejemplo
+      </button>
+      <button id="pD-run" class="btn-primary">
+        ▶ Ejecutar simulación
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <section id="pD-results">
+    <div class="pD-result-grid">
+      <div class="pD-result-card">
+        <span>Gasto acumulado</span>
+        <h3 id="pD-r-total">0 Bs</h3>
+      </div>
+      <div class="pD-result-card">
+        <span>Sin inflación</span>
+        <h3 id="pD-r-fijo">0 Bs</h3>
+      </div>
+      <div class="pD-result-card">
+        <span>Pérdida adquisitiva</span>
+        <h3 id="pD-r-perdida">0 Bs</h3>
+      </div>
+      <div class="pD-result-card">
+        <span>Promedio diario</span>
+        <h3 id="pD-r-diario">0 Bs</h3>
+      </div>
+    </div>
+
+    <!-- GRÁFICOS -->
+    <div class="pD-chart-grid">
+      <div class="pD-chart-card">
+        <h4>Curva de precios</h4>
+        <canvas id="pD-chart-curva"></canvas>
+      </div>
+      <div class="pD-chart-card">
+        <h4>Gasto acumulado</h4>
+        <canvas id="pD-chart-acum"></canvas>
+      </div>
+      <div class="pD-chart-card">
+        <h4>Comparación de métodos</h4>
+        <canvas id="pD-chart-metodos"></canvas>
+      </div>
+      <div class="pD-chart-card">
+        <h4>Participación por producto</h4>
+        <canvas id="pD-chart-productos"></canvas>
+      </div>
+    </div>
+    
+    <!-- BOTONES SELECTOR DE TABLA -->
+<div class="pD-table-tabs">
+  <span class="pD-table-tabs-label">Ver desarrollo:</span>
+  <button class="pD-table-tab active" data-table="trap">Trapecio</button>
+  <button class="pD-table-tab" data-table="s13">Simpson 1/3</button>
+  <button class="pD-table-tab" data-table="s38">Simpson 3/8</button>
+</div>
+
+<!-- TABLA TRAPECIO -->
+<div class="pD-table-panel active" id="pD-panel-trap">
+  <div class="pD-card">
+    <h3>Desarrollo — Método del Trapecio</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>i</th><th>x</th><th>f(x)</th><th>Coef.</th><th>Contribución</th></tr>
+        </thead>
+        <tbody id="pD-tbody-trap"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TABLA SIMPSON 1/3 -->
+<div class="pD-table-panel" id="pD-panel-s13">
+  <div class="pD-card">
+    <h3>Desarrollo — Simpson 1/3</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>i</th><th>x</th><th>f(x)</th><th>Coef.</th><th>Contribución</th></tr>
+        </thead>
+        <tbody id="pD-tbody-s13"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TABLA SIMPSON 3/8 -->
+<div class="pD-table-panel" id="pD-panel-s38">
+  <div class="pD-card">
+    <h3>Desarrollo — Simpson 3/8</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>i</th><th>x</th><th>f(x)</th><th>Coef.</th><th>Contribución</th></tr>
+        </thead>
+        <tbody id="pD-tbody-s38"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+    <!-- COMPARACIÓN -->
+    <div class="pD-card">
+      <h3>📑 Comparación de métodos</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Resultado</th>
+              <th>Fórmula</th>
+              <th>Orden</th>
+              <th>Error</th>
+              <th>Diferencia</th>
+            </tr>
+          </thead>
+          <tbody id="pD-compare-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INTERPRETACIÓN -->
+    <div class="pD-card">
+      <h3>Interpretación de Resultados</h3>
+      <h5>(Las preguntas de análisis se encuentran en los botones)</h5>
+      <div id="pD-interp"></div>
+    </div>
+ </section>
+
+
+</section>
+<hr class="divider"/>
+<footer class="footer">
+  Simulación Numérica · Métodos Numéricos · Carrera de Informática · 2026
+</footer>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/parteD.js"></script>
+</body>
+</html>

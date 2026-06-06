@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MétodosNúmericos — Inicio</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/parteA.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+
+  <!-- ══════════ ENCABEZADO ══════════ -->
+<section class="hero-module-a">
+  <div class="hero-module-container">
+    <div class="hero-module-content">
+      <h1 class="hero-module-title">
+        Optimización del Abastecimiento y Red de Transporte
+      </h1>
+      <p class="hero-module-desc">
+        Simula la distribución de combustible desde 3 plantas de producción hacia
+        3 zonas urbanas de Bolivia. El sistema de ecuaciones lineales
+        modela capacidades, demanda y restricciones de rutas.
+      </p>
+    </div>
+    <div class="hero-module-image">
+      <img src="../img/pA.jpg" alt="Red de transporte y abastecimiento">
+    </div>
+  </div>
+</section>
+
+<section  class="p-section">
+ <!-- ══════════ CONTEXTO ══════════ -->
+<section class="cmp-card cmp-context">
+  <h2>Contexto del problema &amp; modelo matemático</h2>
+  <p>Una empresa distribuye combustible desde tres plantas en La Paz, Cochabamba y Santa Cruz.
+     Cada planta tiene capacidad limitada y debe abastecer diferentes zonas de consumo.
+     El modelo determina cuánto enviar desde cada planta para satisfacer la demanda total
+     minimizando problemas de distribución.</p>
+
+  <div class="cmp-lower">
+
+    <div class="cmp-model">
+      <h2>Modelo matemático</h2>
+      <div class="cmp-formula-main">A · x = b</div>
+      <ul>
+        <li>A — matriz de capacidades y restricciones</li>
+        <li>x — cantidades a enviar</li>
+        <li>b — demanda requerida</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>¿Qué representan las variables?</h2>
+      <div class="cmp-vars-grid">
+        <div class="cmp-var-item"><strong>x₁</strong><p>Combustible desde Planta 1</p></div>
+        <div class="cmp-var-item"><strong>x₂</strong><p>Combustible desde Planta 2</p></div>
+        <div class="cmp-var-item"><strong>x₃</strong><p>Combustible desde Planta 3</p></div>
+        <div class="cmp-var-item"><strong>aᵢⱼ</strong><p>Coeficientes: costos, capacidades o restricciones</p></div>
+        <div class="cmp-var-item"><strong>b₁, b₂, b₃</strong><p>Demandas requeridas por el sistema</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<div class="two-col-layout">
+  <!-- métodos -->
+  <section class="info-card">
+    <div class="methods-accordion-wrapper">
+      <span class="methods-label">INFORMACIÓN DE LOS MÉTODOS DISPONIBLES</span>
+      <div class="methods-tabs" role="tablist">
+        <button class="method-tab active" role="tab" aria-selected="true" data-target="jacobi">Jacobi</button>
+        <button class="method-tab" role="tab" aria-selected="false" data-target="gauss">Gauss-Seidel</button>
+        <button class="method-tab" role="tab" aria-selected="false" data-target="sor">SOR</button>
+        <button class="method-tab" role="tab" aria-selected="false" data-target="lu">LU</button>
+        <button class="method-tab" role="tab" aria-selected="false" data-target="cg">Gradiente Conjugado</button>
+      </div>
+    </div>
+
+    <div class="method-panels">
+      <div class="method-panel active" id="jacobi">
+        <div class="method-formula">xᵢ⁽ᵏ⁺¹⁾ = (1/aᵢᵢ)(bᵢ − Σ aᵢⱼxⱼ⁽ᵏ⁾)</div>
+        <p>Actualiza todas las variables utilizando únicamente los valores de la iteración anterior.</p>
+        <div class="algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Tomar una aproximación inicial x⁽⁰⁾.</li>
+            <li>Calcular todas las componentes de x⁽ᵏ⁺¹⁾.</li>
+            <li>Evaluar el error.</li>
+            <li>Repetir hasta cumplir la tolerancia.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="method-panel" id="gauss">
+        <div class="method-formula">xᵢ⁽ᵏ⁺¹⁾ = (1/aᵢᵢ)(bᵢ − Σaᵢⱼxⱼ⁽ᵏ⁺¹⁾ − Σaᵢⱼxⱼ⁽ᵏ⁾)</div>
+        <p>Utiliza inmediatamente los valores recién calculados, acelerando la convergencia.</p>
+        <div class="algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Elegir x⁽⁰⁾.</li>
+            <li>Actualizar cada variable secuencialmente.</li>
+            <li>Usar los valores nuevos en el mismo ciclo.</li>
+            <li>Detener cuando el error sea pequeño.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="method-panel" id="sor">
+        <div class="method-formula">x⁽ᵏ⁺¹⁾ = (1−ω)x⁽ᵏ⁾ + ωx<sub>GS</sub></div>
+        <p>Extensión de Gauss-Seidel que incorpora un factor de relajación ω para acelerar la convergencia.</p>
+        <div class="algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Calcular la actualización tipo Gauss-Seidel.</li>
+            <li>Aplicar el factor ω.</li>
+            <li>Evaluar el error.</li>
+            <li>Repetir hasta converger.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="method-panel" id="lu">
+        <div class="method-formula">A = L · U</div>
+        <p>Descompone la matriz original en una matriz triangular inferior y otra superior.</p>
+        <div class="algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Factorizar A = L·U.</li>
+            <li>Resolver L·y = b.</li>
+            <li>Resolver U·x = y.</li>
+            <li>Obtener la solución exacta.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="method-panel" id="cg">
+        <div class="method-formula">x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾ + αₖpₖ</div>
+        <p>Método iterativo que minimiza el error siguiendo direcciones conjugadas.</p>
+        <div class="algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Calcular el residuo inicial r₀.</li>
+            <li>Definir la dirección p₀.</li>
+            <li>Actualizar x y r.</li>
+            <li>Generar nueva dirección conjugada.</li>
+            <li>Repetir hasta converger.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  algoritmo del módulo -->
+  <section class="info-card tcl-algo-card">
+  <h2>Algoritmo del Módulo</h2>
+  <ol class="algorithm-list tcl-algo-list">
+    <li>Construir la matriz A y el vector b.</li>
+    <li>Introducir datos o seleccionar un preset (Caso Ideal, Bajo Estrés o Mal Condicionado).</li>
+    <li>Elegir el método numérico (Jacobi, Gauss-Seidel, SOR, LU o Gradiente Conjugado).</li>
+    <li>Ejecutar la simulación.</li>
+    <li>Resolver el sistema A·x = b y calcular error y convergencia.</li>
+    <li>Mostrar despacho diario por planta y porcentaje del total.</li>
+    <li>Simular bloqueo de la ruta principal y analizar redistribución.</li>
+    <li>Calcular margen diagonal de cada zona para identificar vulnerabilidad.</li>
+    <li>Evaluar estabilidad ante perturbación del 5% en los coeficientes.</li>
+    <li>Proyectar solución ante aumento del 10% en la demanda.</li>
+    <li>Generar conclusiones: método más útil, aprendizajes y limitaciones del modelo.</li>
+  </ol>
+</section>
+</div>
+<div class="mini-title">
+    Escenarios de simulación
+  </div>
+
+<div class="casos-row">
+  <div class="caso-card caso-ideal">
+    <strong>Caso Ideal</strong>
+    <p>Las tres plantas operan con normalidad y rutas completamente habilitadas. Demanda estable, sin restricciones logísticas. Los métodos iterativos convergen rápidamente.</p>
+  </div>
+  <div class="caso-card caso-stress">
+    <strong>Bajo Estrés</strong>
+    <p>Bloqueo parcial de caminos y aumento de demanda por compras masivas. Las plantas operan pero la capacidad de distribución disminuye.</p>
+  </div>
+  <div class="caso-card caso-bad">
+    <strong>Mal Condicionado</strong>
+    <p>Rutas con restricciones severas al límite de capacidad. Jacobi y Gauss-Seidel no convergen; se requiere LU con pivoteo.</p>
+  </div>
+</div>
+
+<!-- ══════════ FORMULARIO ══════════ -->
+<hr class="divider"/>
+<div class="page-wrap">
+  <section class="section" style="padding-top:2.5rem; padding-bottom:2rem;">
+    <div class="sec-header" style="margin-bottom:1.2rem;">
+      <h2 class="sec-title" style="font-size:1.4rem;">Datos de entrada (Modificable)</h2>
+    </div>
+    <!-- Presets -->
+    <div class="preset-row">
+      <span style="font-size:0.75rem; color:var(--muted); align-self:center;">Cargar preset:</span>
+      <button class="preset-btn preset-ideal" id="pA-preset-ideal">Caso Ideal</button>
+      <button class="preset-btn preset-stress" id="pA-preset-stress">Bajo Estrés</button>
+      <button class="preset-btn preset-bad" id="pA-preset-bad">Mal Condicionado</button>
+    </div>
+       <!-- Matrix + b form -->
+    <div class="form-card" style="margin-bottom:1rem;">
+      <div class="form-card-head">
+        <span>Matriz A — coeficientes de transporte</span>
+        <span style="font-size:0.72rem; color:var(--muted); font-weight:400;">Fila i = Planta · Columna j = Zona</span>
+      </div>
+      <div class="form-card-body">
+        <div class="mf-grid" style="margin-bottom:0.5rem;">
+          <div class="mf-row-lbl"></div>
+          <div class="mf-head">Zona Norte</div>
+          <div class="mf-head">Zona Centro</div>
+          <div class="mf-head">Zona Sur</div>
+          <div class="mf-row-lbl">Planta 1 (LP)</div>
+          <input type="number" id="a11" value="7" step="0.01"/>
+          <input type="number" id="a12" value="1" step="0.01"/>
+          <input type="number" id="a13" value="1" step="0.01"/>
+          <div class="mf-row-lbl">Planta 2 (CBBA) </div>
+          <input type="number" id="a21" value="1" step="0.01"/>
+          <input type="number" id="a22" value="6" step="0.01"/>
+          <input type="number" id="a23" value="1" step="0.01"/>
+          <div class="mf-row-lbl">Planta 3 (SCZ) </div>
+          <input type="number" id="a31" value="1" step="0.01"/>
+          <input type="number" id="a32" value="1" step="0.01"/>
+          <input type="number" id="a33" value="5" step="0.01"/>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="two-col" style="margin-bottom:1rem;">
+      <div class="form-card" style="margin-bottom:0;">
+        <div class="form-card-head">Vector b — Demanda (miles L/día)</div>
+        <div class="form-card-body">
+          <div class="field-group">
+            <label class="field-label">b₁ · Zona Norte</label>
+            <input type="number" id="b1" value="120" step="1"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">b₂ · Zona Centro</label>
+            <input type="number" id="b2" value="105" step="1"/>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">b₃ · Zona Sur</label>
+            <input type="number" id="b3" value="80" step="1"/>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="form-card" style="margin-bottom:0;">
+        <div class="form-card-head">Parámetros del método</div>
+        <div class="form-card-body">
+          <div class="field-group">
+            <label class="field-label">Método de resolución</label>
+            <select id="pA-method" onchange="toggleOmega()">
+              <option value="jacobi">Jacobi</option>
+              <option value="seidel" selected>Gauss-Seidel</option>
+              <option value="sor">SOR (factor de relajación ω)</option>
+              <option value="lu">Factorización LU</option>
+              <option value="cg">Gradiente Conjugado</option>
+            </select>
+          </div>
+ 
+          <!-- ω field —  SOR -->
+          <div class="field-group" id="pA-omega-group" style="display:none; background:#edfacb; border:1px solid #fde68a; border-radius:6px; padding:0.7rem 0.8rem; margin-bottom:0.8rem;">
+            <label class="field-label" style="color:#62920e;">
+              Factor de relajación ω &nbsp;
+              <span style="font-weight:400; color:#21af0e;">(0 &lt; ω &lt; 2 · recomendado: 1.0–1.9)</span>
+            </label>
+            <div style="display:flex; gap:0.6rem; align-items:center;">
+              <input type="number" id="pA-omega" value="1.0" min="0.01" max="1.99" step="0.05"
+                style="width:90px; flex-shrink:0;"
+                oninput="updateOmegaLabel()"/>
+              <input type="range" id="pA-omega-slider" min="0.01" max="1.99" step="0.05" value="1.0"
+                style="flex:1; accent-color:#3f9708; cursor:pointer;"
+                oninput="syncOmegaFromSlider()"/>
+              <span id="pA-omega-label" style="font-family:var(--mono); font-size:0.82rem; color:#2e4505; min-width:38px; text-align:right;">1.00</span>
+            </div>        
+          </div>
+ 
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">Tolerancia de error</label>
+            <select id="pA-tol">
+              <option value="0.001">10⁻³</option><option value="0.0001">10⁻⁴</option><option value="0.000001" selected>10⁻⁶</option> <option value="0.0000000001">10⁻¹⁰</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="pA-run">▶ Ejecutar simulación</button>
+    </div>
+  </section>
+</div>
+ 
+<hr class="divider"/>
+ 
+<!-- ══════════ RESULTADOS ══════════ -->
+<div class="page-wrap">
+  <div id="pA-results" style="padding-bottom:4rem;">
+    <section style="padding-top:2.5rem;">
+
+      <div class="results-head">
+        <div class="results-head-title">Resultados de la simulación</div>
+      </div>
+
+      <!-- Solución -->
+      <div class="result-strip">
+        <div class="result-item">
+          <div class="result-val" id="pA-rx1">—</div>
+          <div class="result-lbl">x₁ · Planta LP<br/>(miles L/día)</div>
+        </div>
+        <div class="result-item">
+          <div class="result-val" id="pA-rx2">—</div>
+          <div class="result-lbl">x₂ · Planta CBBA<br/>(miles L/día)</div>
+        </div>
+        <div class="result-item">
+          <div class="result-val" id="pA-rx3">—</div>
+          <div class="result-lbl">x₃ · Planta SCZ<br/>(miles L/día)</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-row" style="margin-bottom:1.5rem;">
+        <div class="stat-card">
+          <div class="stat-lbl">Estado</div>
+          <div class="stat-val" id="pA-status">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Iteraciones</div>
+          <div class="stat-val" id="pA-iters">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Norma residuo ‖r‖</div>
+          <div class="stat-val" id="pA-resnorm">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Índice convergencia α</div>
+          <div class="stat-val" id="pA-alpha">—</div>
+        </div>
+      </div>
+
+      <!-- Tabla de iteraciones -->
+      <div class="pA-section-label">
+        Tabla de iteraciones
+        <span id="pA-cg-note" style="display:none;" class="pA-cg-note-text">
+          &nbsp;·&nbsp; Gradiente Conjugado: α = paso óptimo · β = factor de actualización de dirección
+        </span>
+      </div>
+      <div class="tbl-wrap" style="margin-bottom:1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Iter.</th>
+              <th>x₁</th>
+              <th>x₂</th>
+              <th>x₃</th>
+              <th>Error máx.</th>
+            </tr>
+          </thead>
+          <tbody id="pA-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Gráfico -->
+      <div id="pA-chart-section">
+        <div class="pA-section-label">Curva de convergencia</div>
+        <div class="card" style="padding:1rem;">
+          <div class="chart-wrap">
+            <canvas id="pA-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrices LU -->
+      <div id="pA-lu-section" class="hidden" style="margin-top:1.5rem;">
+        <div class="pA-section-label">Factorización LU — Matrices L y U</div>
+        <div class="card">
+          <div id="pA-lu-display"></div>
+        </div>
+      </div>
+
+      <!-- Interpretación -->
+      <div style="margin-top:1.5rem;">
+        <div class="pA-section-label">
+          Interpretación del resultado
+          <span class="pA-section-hint">Usa los botones para explorar cada análisis</span>
+        </div>
+        <div class="card">
+          <div id="pA-interp"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</div>
+</section>
+
+<hr class="divider"/>
+<footer class="footer">
+  Simulación Numérica · Métodos Numéricos · Carrera de Informática · 2026
+</footer>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/parteA.js"></script>
+</body>
+</html>

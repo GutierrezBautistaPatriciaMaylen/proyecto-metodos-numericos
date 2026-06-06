@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MétodosNúmericos — Inicio</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/parteB.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+  <section class="hero-module-a">
+  <div class="hero-module-container">
+    <div class="hero-module-content">
+      <h1 class="hero-module-title">
+        Vaciado crítico de reservas en plantas de carburantes
+      </h1>
+      <p class="hero-module-desc">
+        Simula cómo disminuyen las reservas de carburantes en una planta cuando la demanda aumenta y el reabastecimiento es limitado.
+      </p>
+    </div>
+    <div class="hero-module-image">
+      <img src="../img/pB.jpg" alt="Red de transporte y abastecimiento">
+    </div>
+  </div>
+</section>
+
+<section  class="p-section">
+<!-- CONTEXTO -->
+<section class="pb-card">
+  <div class="pb-header">CONTEXTO DEL PROBLEMA & MODELO MATEMÁTICO</div>
+  <p class="pb-intro">Se analiza la evolución temporal de las reservas de combustible de una planta de almacenamiento frente a variaciones en el consumo y el abastecimiento.</p>
+
+  <div class="pb-lower">
+
+    <div class="pb-model">
+      <div class="pb-section-label">Modelo matemático</div>
+      <div class="pb-formula">R'(t) = E(t) − C(t)</div>
+      <ul class="pb-model-list">
+        <li>R(t) — reserva disponible (miles de litros)</li>
+        <li>E(t) — abastecimiento diario</li>
+        <li>C(t) — consumo diario</li>
+        <li>R'(t) — velocidad de cambio de la reserva</li>
+      </ul>
+    </div>
+
+    <div class="pb-vars">
+      <div class="pb-section-label">Objetivo</div>
+      <div class="pb-vars-grid">
+        <div class="pb-var-item">
+          <strong>Nivel crítico</strong>
+          <p>Determinar cuándo la reserva alcanza valores peligrosamente bajos.</p>
+        </div>
+        <div class="pb-var-item">
+          <strong>Euler</strong>
+          <p>Método de paso simple, primer orden.</p>
+        </div>
+        <div class="pb-var-item">
+          <strong>Heun</strong>
+          <p>Predictor-corrector, mayor precisión que Euler.</p>
+        </div>
+        <div class="pb-var-item">
+          <strong>RK4</strong>
+          <p>Runge-Kutta orden 4, referencia de precisión.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="pbb-two-col">
+
+  <!-- COLUMNA IZQUIERDA: métodos -->
+  <section class="info-card pbb-left-card">
+  <div class="pbb-accordion-wrapper">
+    <span class="pbb-label">INFORMACIÓN DE LOS MÉTODOS DISPONIBLES</span>
+      <div class="pbb-tabs" role="tablist">
+        <button class="pbb-tab active" data-target="euler">Euler</button>
+        <button class="pbb-tab" data-target="heun">Heun</button>
+        <button class="pbb-tab" data-target="rk4">RK4</button>
+      </div>
+    </div>
+
+    <div class="pbb-panels">
+
+      <div class="pbb-panel active" id="pbb-euler">
+        <div class="pbb-formula">R<sub>n+1</sub> = R<sub>n</sub> + h · f(t<sub>n</sub>, R<sub>n</sub>)</div>
+        <p>Utiliza la pendiente actual para estimar la reserva en el siguiente instante de tiempo.</p>
+        <div class="pbb-algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Calcular k₁ = f(t, R)</li>
+            <li>Actualizar R</li>
+            <li>Avanzar el tiempo</li>
+          </ol>
+        </div>
+        <span class="pbb-badge pbb-badge-low">Precisión básica</span>
+      </div>
+
+      <div class="pbb-panel" id="pbb-heun">
+        <div class="pbb-formula">R<sub>n+1</sub> = R<sub>n</sub> + (h/2)(k₁ + k₂)</div>
+        <p>Calcula una predicción inicial y luego corrige usando el promedio de dos pendientes.</p>
+        <div class="pbb-algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>k₁ = f(t, R)</li>
+            <li>Predecir R*</li>
+            <li>k₂ = f(t+h, R*)</li>
+            <li>Promediar pendientes</li>
+          </ol>
+        </div>
+        <span class="pbb-badge pbb-badge-med">Precisión media</span>
+      </div>
+
+      <div class="pbb-panel" id="pbb-rk4">
+        <div class="pbb-formula">R<sub>n+1</sub> = R<sub>n</sub> + h/6 (k₁ + 2k₂ + 2k₃ + k₄)</div>
+        <p>Utiliza cuatro estimaciones de pendiente para obtener una aproximación muy precisa.</p>
+        <div class="pbb-algo-box">
+          <strong>Algoritmo</strong>
+          <ol>
+            <li>Calcular k₁</li>
+            <li>Calcular k₂</li>
+            <li>Calcular k₃</li>
+            <li>Calcular k₄</li>
+            <li>Combinar resultados</li>
+          </ol>
+        </div>
+        <span class="pbb-badge pbb-badge-high">Alta precisión</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COLUMNA DERECHA: algoritmo del módulo -->
+  <section class="info-card pbb-right-card">
+    <h2 class="pbb-algo-title">Algoritmo del Módulo</h2>
+    <ol class="pbb-algo-list">
+      <li>Introducir datos o seleccionar un escenario de simulación.</li>
+      <li>Configurar reserva inicial, tiempo total y paso de integración h.</li>
+      <li>Ejecutar la simulación.</li>
+      <li>Calcular la evolución temporal de la reserva R(t).</li>
+      <li>Elegir el método numérico (Euler, Heun o RK4).</li>
+      <li>Detectar cuándo la reserva alcanza niveles críticos.</li>
+      <li>Comparar precisión y comportamiento entre los tres métodos.</li>
+    </ol>
+  </section>
+
+</div>
+
+<!-- ESCENARIOS -->
+  <div class="mini-title">
+    Escenarios de simulación (Botones)
+  </div>
+  <div class="scenario-grid">
+    <div class="scen-card active" id="scen-normal">
+      <div class="scen-badge green">
+        Operación Normal
+      </div>
+      <div class="scen-desc">
+        El abastecimiento cubre prácticamente toda la demanda.
+        No existen bloqueos ni compras masivas.
+      </div>
+      <div class="scen-data">
+        <span>R₀ = 500</span>
+        <span>E₀ = 80</span>
+        <span>C₀ = 75</span>
+      </div>
+    </div>
+    <div class="scen-card" id="scen-stress">
+      <div class="scen-badge amber">
+        Consumo Elevado
+      </div>
+      <div class="scen-desc">
+        La demanda aumenta por compras de pánico.
+      </div>
+      <div class="scen-data">
+        <span>Pánico = 40%</span>
+        <span>C₀ = 90</span>
+      </div>
+    </div>
+    <div class="scen-card" id="scen-crisis">
+      <div class="scen-badge red">
+        Bloqueo de Abastecimiento
+      </div>
+      <div class="scen-desc">
+        Se interrumpe parte del suministro.
+      </div>
+      <div class="scen-data">
+        <span>Bloqueo día 5</span>
+        <span>20% abastecimiento</span>
+      </div>
+    </div>
+  </div>
+
+
+<!-- FORMULARIO -->
+<section class="section">
+  <div class="sec-header">
+    <h2 class="sec-title">
+      <h3>Datos de entrada (Modificable)</h3>
+    </h2>
+  </div>
+  <div class="pB-layout">
+    <div class="form-card">
+      <div class="form-card-head">
+        Variables del sistema
+      </div>
+      <div class="form-card-body">
+        <div class="field-group">
+          <label>R₀ — Reserva inicial</label>
+          <input id="pB-R0" type="number">
+        </div>
+        <div class="field-group">
+          <label>E₀ — Abastecimiento diario</label>
+          <input id="pB-E0" type="number">
+        </div>
+        <div class="field-group">
+          <label>C₀ — Consumo diario</label>
+          <input id="pB-C0" type="number">
+        </div>
+        <div class="field-group">
+          <label>Factor de pánico</label>
+          <input id="pB-panic" type="number" step="0.01">
+        </div>
+        <div class="field-group">
+          <label>λ — Decaimiento del pánico</label>
+          <input id="pB-lambda" type="number" step="0.01">
+        </div>
+      </div>
+    </div>
+    <!-- EVENTOS -->
+    <div class="form-card">
+      <div class="form-card-head">
+        Eventos y simulación
+      </div>
+      <div class="form-card-body">
+        <div class="field-group">
+          <label>Día de bloqueo</label>
+          <input id="pB-blockT" type="number">
+        </div>
+        <div class="field-group">
+          <label>Fracción de abastecimiento</label>
+          <input id="pB-blockF" type="number" step="0.01">
+        </div>
+        <div class="field-group">
+          <label>Tiempo máximo (días)</label>
+          <input id="pB-tMax" type="number">
+        </div>
+        <div class="field-group">
+          <label>Paso h</label>
+          <input id="pB-h" type="number" step="0.1">
+        </div>
+        <div class="field-group">
+          <label>Nivel crítico</label>
+          <input id="pB-critico" type="number">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-zone">
+    <button id="pB-run" class="btn btn-danger">
+      ▶ Ejecutar simulación
+    </button>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="pB-results" class="results-section">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">
+        Día crítico
+      </div>
+      <div id="pB-r-critico" class="stat-value">
+        —
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">
+        Reserva final
+      </div>
+      <div id="pB-r-final" class="stat-value">
+        —
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">
+        Reserva mínima
+      </div>
+      <div id="pB-r-min" class="stat-value">
+        —
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">
+        Pasos calculados
+      </div>
+      <div id="pB-r-steps" class="stat-value">
+        —
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GRÁFICA PRINCIPAL -->
+  <div class="chart-card">
+    <div class="chart-head">
+      Evolución de reservas
+    </div>
+    <div class="chart-wrap">
+      <canvas id="pB-chart"></canvas>
+    </div>
+  </div>
+  <!-- ERROR -->
+  <div class="chart-card">
+    <div class="chart-head">
+      Comparación de error
+    </div>
+    <div class="chart-wrap">
+      <canvas id="pB-chart-error"></canvas>
+    </div>
+  </div>
+
+  <!-- TABLAS -->
+  <div class="method-tabs">
+    <button id="mtab-euler" class="method-tab-btn active" onclick="switchMethodTab('euler')">
+      Euler
+    </button>
+    <button id="mtab-heun" class="method-tab-btn" onclick="switchMethodTab('heun')">
+      Heun
+    </button>
+    <button id="mtab-rk4" class="method-tab-btn"  onclick="switchMethodTab('rk4')">
+      RK4
+    </button>
+  </div>
+
+  <!-- EULER -->
+  <div class="method-tab-panel active" id="mpanel-euler">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>t</th>
+            <th>R(t)</th>
+            <th>f(t,R)</th>
+          </tr>
+        </thead>
+        <tbody id="pB-tbody-euler"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- HEUN -->
+  <div class="method-tab-panel" id="mpanel-heun">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>t</th>
+            <th>R</th>
+            <th>k₁</th>
+            <th>Rpred</th>
+            <th>k₂</th>
+          </tr>
+        </thead>
+        <tbody id="pB-tbody-heun"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RK4 -->
+  <div class="method-tab-panel" id="mpanel-rk4">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>t</th>
+            <th>R</th>
+            <th>k₁</th>
+            <th>k₂</th>
+            <th>k₃</th>
+            <th>k₄</th>
+            <th>Φ</th>
+          </tr>
+        </thead>
+        <tbody id="pB-tbody-rk4"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- INTERPRETACIÓN -->
+  <div class="section">
+      <h3 class="sec-title">
+        Interpretación de resultados
+      </h3><h5>(Las preguntas de análisis se encuentran en los botones)</h5><hr>
+    <div id="pB-interp"></div>
+  </div>
+</section>
+</section>
+<hr class="divider"/>
+<footer class="footer">
+  Simulación Numérica · Métodos Numéricos · Carrera de Informática · 2026
+</footer>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/parteB.js"></script>
+</body>
+</html>

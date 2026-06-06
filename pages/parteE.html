@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MétodosNúmericos — Inicio</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/parteE.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+<section class="hero-module-a">
+  <div class="hero-module-container">
+    <div class="hero-module-content">
+      <h1 class="hero-module-title">
+        Umbrales Críticos de Abastecimiento
+      </h1>
+      <p class="hero-module-desc">
+        Análisis de raíces de ecuaciones aplicadas a escenarios de crisis,
+      abastecimiento y comportamiento social utilizando métodos numéricos.
+      </p>
+    </div>
+    <div class="hero-module-image">
+      <img src="../img/pE.jpg" alt="Red de transporte y abastecimiento">
+    </div>
+  </div>
+</section>
+
+<section  class="p-section">
+
+<!-- PARTE 1 -->
+<div class="pe-card">
+    <h2 class="pe-title">
+        CONTEXTO DEL PROBLEMA & MODELO MATEMÁTICO
+    </h2>
+    <div class="pe-context">
+        <p>
+            Durante periodos de incertidumbre económica, problemas de abastecimiento
+            o fenómenos sociales, pequeñas variaciones pueden producir cambios
+            significativos en la estabilidad de un sistema.
+        </p>
+        <p>
+            Este módulo analiza tres escenarios críticos mediante funciones no
+            lineales y métodos numéricos de búsqueda de raíces. El objetivo es
+            determinar el punto donde la función se hace cero, identificando así
+            un umbral de equilibrio o transición del sistema.
+        </p>
+    </div>
+    <hr>
+    <div class="pe-grid">
+        <!-- ESCENARIO 1 -->
+        <div class="pe-model">
+            <h3>💰 UMBRAL DE GASTO FAMILIAR</h3>
+            <div class="pe-formula">
+                f(x)=GastoAcumulado(x)-Ingreso
+            </div>
+            <div class="pe-vars">
+                <div>
+                    <strong>x</strong>
+                    <span>Tasa de incremento de precios.</span>
+                </div>
+                <div>
+                    <strong>I</strong>
+                    <span>Ingreso mensual familiar.</span>
+                </div>
+                <div>
+                    <strong>C</strong>
+                    <span>Costo diario de la canasta básica.</span>
+                </div>
+                <div>
+                    <strong>n</strong>
+                    <span>Días analizados.</span>
+                </div>
+            </div>
+            <p class="pe-desc">
+                La raíz representa el punto donde el gasto acumulado iguala
+                exactamente el ingreso disponible.
+            </p>
+        </div>
+        <!-- ESCENARIO 2 -->
+        <div class="pe-model">
+            <h3>⛽ REPOSICIÓN CRÍTICA DE CARBURANTE</h3>
+            <div class="pe-formula">
+                f(x)=-x³+ax²-bx+K
+            </div>
+            <div class="pe-vars">
+                <div>
+                    <strong>x</strong>
+                    <span>Tasa diaria de reposición.</span>
+                </div>
+                <div>
+                    <strong>K</strong>
+                    <span>Demanda efectiva.</span>
+                </div>
+                <div>
+                    <strong>a</strong>
+                    <span>Capacidad operativa.</span>
+                </div>
+                <div>
+                    <strong>b</strong>
+                    <span>Consumo base.</span>
+                </div>
+            </div>
+            <p class="pe-desc">
+                La raíz indica el equilibrio entre llegada y consumo
+                de carburante.
+            </p>
+        </div>
+
+        <!-- ESCENARIO 3 -->
+        <div class="pe-model">
+            <h3>📢 UMBRAL DE DIFUSIÓN SOCIAL</h3>
+            <div class="pe-formula">
+                f(x)=ln(x+α)-βx+γ
+            </div>
+            <div class="pe-vars">
+                <div>
+                    <strong>x</strong>
+                    <span>Fracción de población afectada.</span>
+                </div>
+                <div>
+                    <strong>β</strong>
+                    <span>Velocidad de propagación.</span>
+                </div>
+                <div>
+                    <strong>γ</strong>
+                    <span>Amortiguación social.</span>
+                </div>
+                <div>
+                    <strong>α</strong>
+                    <span>Nivel mínimo de activación.</span>
+                </div>
+            </div>
+            <p class="pe-desc">
+                La raíz marca el punto donde la difusión pasa de estable
+                a masiva.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PARTE 2 -->
+<section class="pe-layout">
+    <!-- PANEL IZQUIERDO -->
+    <div class="pe-method-panel">
+        <h3>INFORMACIÓN DE LOS MÉTODOS DISPONIBLES</h3>
+        <div class="pe-method-tabs">
+            <button class="pe-btn active"  onclick="mostrarMetodoPE('biseccion', this)">
+                Bisección
+            </button>
+            <button class="pe-btn" onclick="mostrarMetodoPE('newton', this)">
+                Newton-Raphson
+            </button>
+            <button class="pe-btn" onclick="mostrarMetodoPE('secante', this)">
+                Secante
+            </button>
+        </div>
+
+        <!-- BISECCIÓN -->
+        <div id="biseccion" class="pe-content">
+            <div class="pe-formula">
+                xₘ = (a+b)/2
+            </div>
+            <p>
+                Reduce iterativamente un intervalo donde existe un cambio
+                de signo hasta aproximarse a la raíz de la función.
+            </p>
+            <div class="pe-algo-card">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Verificar que f(a)·f(b) &lt; 0.</li>
+                    <li>Calcular xₘ=(a+b)/2.</li>
+                    <li>Evaluar el signo.</li>
+                    <li>Actualizar intervalo.</li>
+                    <li>Repetir hasta converger.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- NEWTON -->
+        <div id="newton" class="pe-content" style="display:none;">
+            <div class="pe-formula">
+                xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)
+            </div>
+            <p>
+                Utiliza la derivada para aproximarse rápidamente
+                a la raíz mediante iteraciones sucesivas.
+            </p>
+            <div class="pe-algo-card">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Elegir x₀.</li>
+                    <li>Calcular f(xₙ).</li>
+                    <li>Calcular f'(xₙ).</li>
+                    <li>Actualizar xₙ₊₁.</li>
+                    <li>Repetir hasta convergencia.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- SECANTE -->
+        <div id="secante" class="pe-content" style="display:none;">
+            <div class="pe-formula">
+                xₙ₊₁ = xₙ −
+                f(xₙ)(xₙ−xₙ₋₁) /
+                (f(xₙ)-f(xₙ₋₁))
+            </div>
+            <p>
+                Aproxima la derivada usando dos puntos consecutivos,
+                evitando derivadas explícitas.
+            </p>
+            <div class="pe-algo-card">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Elegir x₀ y x₁.</li>
+                    <li>Aplicar fórmula secante.</li>
+                    <li>Actualizar puntos.</li>
+                    <li>Evaluar error.</li>
+                    <li>Repetir hasta convergencia.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="pe-module-panel">
+        <h2>Algoritmo del Módulo</h2>
+        <ol class="pe-module-list">
+            <li>Seleccionar escenario de simulación o introducir datos.</li>
+            <li>Definir parámetros iniciales.</li>
+            <li>Ejecutar Simulación</li>
+            <li>Aplicación de los métodos.</li>
+            <li>Genera gráficos de función, velocidad y comparación.</li>
+            <li>Generar tablas iterativas.</li>
+            <li>Análisis a preguntas.</li>
+            <li>Presenta conclusiones.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- SIMULADOR -->
+<section class="pE-simulator">
+  <div class="pE-panel">
+    <h3>Selección de Escenario</h3>
+    <div class="pE-context-grid">
+        <!-- GASTO -->
+        <div class="pE-context-card gasto">
+            <h4>💰 Gasto Familiar</h4>
+            <p>
+                Una familia dispone de un ingreso mensual de
+                <strong>4500 Bs</strong> y gasta aproximadamente
+                <strong>120 Bs diarios</strong> en productos básicos.
+                Se busca determinar la tasa de incremento diario de precios
+                donde el gasto acumulado durante 30 días iguala exactamente
+                el ingreso familiar disponible.
+            </p>
+        </div>
+
+        <!-- CARBURANTE -->
+        <div class="pE-context-card carburante">
+            <h4>⛽ Abastecimiento de Carburante</h4>
+            <p>
+                Una región consume alrededor de
+                <strong>85 mil litros diarios</strong> de carburante.
+                Debido al incremento de la demanda generado por compras
+                de pánico, se necesita calcular la tasa mínima de reposición
+                que permita equilibrar el consumo y evitar el agotamiento
+                de las reservas.
+            </p>
+        </div>
+
+        <!-- SOCIAL -->
+        <div class="pE-context-card social">
+            <h4>📢 Difusión Social</h4>
+            <p>
+                Ante rumores de desabastecimiento, la información comienza
+                a propagarse entre la población. El objetivo es encontrar
+                la fracción crítica de personas afectadas donde la difusión
+                deja de ser controlada y pasa a una expansión masiva.
+            </p>
+        </div>
+    </div>
+    <div class="pE-scenarios">
+      
+      <button class="pE-scen-btn active" data-scen="gasto">
+        Gasto Familiar
+      </button>
+      <button class="pE-scen-btn" data-scen="carburante">
+        Carburante
+      </button>
+      <button class="pE-scen-btn" data-scen="social">
+        Difusión Social
+      </button>
+    </div>
+    <div class="pE-scenario-info">
+      <h4 id="pE-esc-title"></h4>
+      <p id="pE-esc-desc"></p>
+      <div class="pE-variable">
+        Variable analizada:
+        <strong id="pE-var-name"></strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARÁMETROS DEL ESCENARIO -->
+  <div class="pE-panel">
+    <h3>Datos de entrada (Modificable)</h3>
+    <div id="pE-params-container"   class="pE-grid-params" ></div>
+  </div>
+
+  <!-- PARÁMETROS NUMÉRICOS -->
+  <div class="pE-panel">
+    <h3>Configuración Numérica</h3>
+    <div class="pE-grid-methods">
+      <div class="field-group">
+        <label>a </label>
+        <input type="number" id="pE-a"><h5>LI del intervalo inicial(Bisección)</h5>
+      </div>
+      <div class="field-group">
+        <label>b</label>       
+        <input type="number" id="pE-b"><h5>LS del intervalo inicial(Bisección)</h5>
+      </div>
+      <div class="field-group">
+        <label>x₀</label>      
+        <input type="number" id="pE-x0"><h5>Punto Inicial 1(Secante)</h5>
+      </div>
+      <div class="field-group">
+        <label>x₁</label>      
+        <input type="number" id="pE-x1"><h5>Punto Inicial 2(Secante)</h5>
+      </div>
+      <div class="field-group">
+        <label>Tolerancia</label>
+        <input type="number" id="pE-tol" step="0.000001"><h5>Error máx. permitido</h5>
+      </div>
+      <div class="field-group">
+        <label>Máx. Iteraciones</label>
+        <input type="number" id="pE-maxit" value="100">
+      </div>
+    </div>
+    <button id="pE-run" class="pE-run-btn">
+      Ejecutar Simulación
+    </button>
+    <div  id="pE-error-msg"  class="pE-error"  style="display:none;"  ></div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="pE-results" class="pE-results">
+  <div class="pE-summary">
+    <div class="pE-card-result">
+      <span>Raíz Encontrada</span>
+      <strong id="pE-r-raiz">—</strong>
+    </div>
+    <div class="pE-card-result">
+      <span>f(x*)</span>
+      <strong id="pE-r-fval">—</strong>
+    </div>
+    <div class="pE-card-result">
+      <span>Iteraciones Bisección</span>
+      <strong id="pE-r-iterB">—</strong>
+    </div>
+    <div class="pE-card-result">
+      <span>Iteraciones Newton</span>
+      <strong id="pE-r-iterN">—</strong>
+    </div>
+    <div class="pE-card-result">
+      <span>Iteraciones Secante</span>
+      <strong id="pE-r-iterS">—</strong>
+    </div>
+  </div>
+
+  <!-- GRÁFICOS -->
+  <div class="pE-panel">
+    <h3>Gráfico de la Función y Raíz</h3>
+    <div class="pE-chart-box">
+      <canvas id="pE-chart-funcion"></canvas>
+    </div>
+  </div>
+
+  <div class="pE-panel">
+    <h3>Velocidad de Convergencia</h3>
+    <div class="pE-chart-box">
+      <canvas id="pE-chart-conv"></canvas>
+    </div>
+  </div>
+
+  <div class="pE-panel">
+    <h3>Comparación de Eficiencia</h3>
+    <div class="pE-chart-box">
+      <canvas id="pE-chart-comp"></canvas>
+    </div>
+  </div>
+
+  <!-- BOTONES SELECTOR DE TABLA -->
+<div class="pE-table-tabs">
+  <span class="pE-table-tabs-label">Ver iteraciones:</span>
+  <button class="pE-table-tab active" data-table="bisec">Bisección</button>
+  <button class="pE-table-tab" data-table="newton">Newton-Raphson</button>
+  <button class="pE-table-tab" data-table="sec">Secante</button>
+</div>
+
+<!-- TABLA BISECCIÓN -->
+<div class="pE-table-panel active" id="pE-panel-bisec">
+  <div class="pE-panel">
+    <h3>Tabla de Iteraciones — Bisección</h3>
+    <div class="table-wrapper">
+      <table class="pE-table">
+        <thead>
+          <tr><th>#</th><th>a</th><th>b</th><th>m</th><th>f(a)</th><th>f(b)</th><th>f(m)</th><th>Error</th></tr>
+        </thead>
+        <tbody id="pE-tbody-bisec"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TABLA NEWTON -->
+<div class="pE-table-panel" id="pE-panel-newton">
+  <div class="pE-panel">
+    <h3>Tabla de Iteraciones — Newton-Raphson</h3>
+    <div class="table-wrapper">
+      <table class="pE-table">
+        <thead>
+          <tr><th>#</th><th>x</th><th>f(x)</th><th>f'(x)</th><th>Error</th></tr>
+        </thead>
+        <tbody id="pE-tbody-newton"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TABLA SECANTE -->
+<div class="pE-table-panel" id="pE-panel-sec">
+  <div class="pE-panel">
+    <h3>Tabla de Iteraciones — Secante</h3>
+    <div class="table-wrapper">
+      <table class="pE-table">
+        <thead>
+          <tr><th>#</th><th>x</th><th>f(x)</th><th>Error</th></tr>
+        </thead>
+        <tbody id="pE-tbody-sec"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  <!-- INTERPRETACIÓN -->
+  <div class="pE-panel">
+    <h3>Interpretación de Resultados</h3>
+    <h5>(Las preguntas de análisis se encuentran en los botones)</h5>
+    <div id="pE-interp"></div>
+  </div>
+
+
+</section>
+</section>
+<hr class="divider"/>
+</section>
+<footer class="footer">
+  Simulación Numérica · Métodos Numéricos · Carrera de Informática · 2026
+</footer>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/parteE.js"></script>
+</body>
+</html>

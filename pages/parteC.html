@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MétodosNúmericos — Inicio</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/parteC.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="navbar"></div>
+<section class="hero-module-a">
+  <div class="hero-module-container">
+    <div class="hero-module-content">
+      <h1 class="hero-module-title">
+        Desabastecimiento de alimentos y curva continua de precios
+      </h1>
+      <p class="hero-module-desc">
+        Cuando existen días sin registros de precios,la interpolación permite estimar valores
+        intermedios utilizando la información disponible.En esta simulación se analizará la evolución del
+        precio de productos básicos en mercados bolivianosmediante los métodos de Lagrange, Newton y Splines
+        cúbicos.
+      </p>
+    </div>
+    <div class="hero-module-image">
+      <img src="../img/pC.jpg" alt="Red de transporte y abastecimiento">
+    </div>
+  </div>
+</section>
+
+
+<section id="parte-c" class="pc-section">
+
+<!-- PARTE 1 -->
+<div class="pc-card">
+    <h2 class="pc-title">CONTEXTO DEL PROBLEMA & MODELO MATEMÁTICO</h2>
+    <div class="pc-context">
+        <p>
+            Durante períodos de desabastecimiento de alimentos, los precios
+            de productos básicos como la papa pueden variar de forma constante
+            a lo largo del mes. Sin embargo, los registros de precios suelen
+            estar disponibles únicamente en determinados días.
+        </p>
+        <p>
+            Para estimar el precio en fechas donde no existen observaciones,
+            se aplican métodos de interpolación matemática que permiten
+            construir una curva continua y aproximar el comportamiento real
+            de los precios en el mercado.
+        </p>
+    </div>
+    <hr>
+    <div class="pc-grid">
+        <div class="pc-modelo">
+            <h3>MODELO MATEMÁTICO</h3>
+            <div class="formula2">
+                P(x) = f(x)
+            </div>
+            <ul>
+                <li><strong>x</strong> — Día del mes.</li>
+                <li><strong>P(x)</strong> — Precio estimado del producto.</li>
+                <li><strong>f(x)</strong> — Función obtenida mediante interpolación.</li>
+                <li><strong>(xᵢ , yᵢ)</strong> — Datos reales registrados.</li>
+            </ul>
+        </div>
+        <!-- VARIABLES -->
+        <div class="pc-variables">
+            <h3>¿QUÉ REPRESENTAN LAS VARIABLES?</h3>
+            <div class="var-grid">
+
+                <div class="var-item">
+                    <h4>x</h4>
+                    <p>Día del mes donde se desea conocer el precio.</p>
+                </div>
+                <div class="var-item">
+                    <h4>P(x)</h4>
+                    <p>Precio aproximado calculado mediante interpolación.</p>
+                </div>
+
+                <div class="var-item">
+                    <h4>xᵢ</h4>
+                    <p>Días donde se registraron datos reales.</p>
+                </div>
+                <div class="var-item">
+                    <h4>yᵢ</h4>
+                    <p>Precio real observado en cada día registrado.</p>
+                </div>
+                <div class="var-item">
+                    <h4>n</h4>
+                    <p>Cantidad total de observaciones disponibles.</p>
+                </div>
+
+                <div class="var-item">
+                    <h4>f(x)</h4>
+                    <p>Curva matemática generada por Lagrange, Newton o Splines.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PARTE 2 -->
+<section class="methods-layout">
+    <!-- PANEL IZQUIERDO -->
+    <div class="method-panel">
+        <h3>INFORMACIÓN DE LOS MÉTODOS DISPONIBLES</h3>
+        <div class="method-tabs">
+            <button class="method-btn active" onclick="mostrarMetodo('lagrange', this)">
+                Lagrange
+            </button>
+            <button class="method-btn" onclick="mostrarMetodo('newton', this)">
+                Newton
+            </button>
+            <button class="method-btn" onclick="mostrarMetodo('splines', this)">
+                Splines
+            </button>
+        </div>
+        <!-- LAGRANGE -->
+        <div id="lagrange" class="metodo-content">
+            <div class="formula-box">
+                P(x) = Σ [ yᵢ · Lᵢ(x) ]
+            </div>
+            <p class="method-description">
+                Construye un polinomio único que pasa exactamente por todos los
+                puntos conocidos. Permite estimar precios en días donde no
+                existen registros observados.
+            </p>
+            <div class="algorithm-card">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Seleccionar los puntos conocidos (xᵢ, yᵢ).</li>
+                    <li>Calcular los polinomios base Lᵢ(x).</li>
+                    <li>Multiplicar cada Lᵢ(x) por yᵢ.</li>
+                    <li>Sumar todos los términos.</li>
+                    <li>Evaluar el precio estimado.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- NEWTON -->
+        <div id="newton"
+            class="metodo-content"
+            style="display:none;">
+
+            <div class="formula-box">
+                P(x)=f[x₀]+(x−x₀)f[x₀,x₁]+...
+            </div>
+            <p class="method-description">
+                Utiliza diferencias divididas para construir el polinomio de
+                manera incremental, facilitando la incorporación de nuevos
+                datos sin recalcular completamente el modelo.
+            </p>
+            <div class="algorithm-card">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Construir la tabla de diferencias divididas.</li>
+                    <li>Obtener los coeficientes.</li>
+                    <li>Generar el polinomio de Newton.</li>
+                    <li>Evaluar en el día requerido.</li>
+                    <li>Mostrar el precio aproximado.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- SPLINES -->
+        <div id="splines"
+            class="metodo-content"
+            style="display:none;">
+            <div class="formula-box">
+                Sᵢ(x)=aᵢ+bᵢ(x−xᵢ)+cᵢ(x−xᵢ)²+dᵢ(x−xᵢ)³
+            </div>
+            <p class="method-description">
+                Divide el intervalo en varios polinomios cúbicos conectados
+                suavemente, generando curvas más naturales para representar
+                la evolución de los precios.
+            </p>
+            <div class="algorithm-card">
+                <h4>Algoritmo</h4>
+                <ol>
+                    <li>Calcular los intervalos entre puntos.</li>
+                    <li>Construir el sistema tridiagonal.</li>
+                    <li>Obtener los coeficientes del spline.</li>
+                    <li>Generar la curva continua.</li>
+                    <li>Evaluar el precio en el día solicitado.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="module-panel">
+        <h2>Algoritmo del Módulo</h2>
+        <ol class="module-algorithm">
+            <li>Introducir los datos observados del precio de algun alimento.</li>
+            <li>Ingresar el día para el cual se desea estimar el precio.</li>
+            <li>Ejecutar la simulación.</li>
+            <li>Gráfico de la curva interpolada de precios.</li>
+            <li>Tramos de Splines Cúbicos y Error de los nodos.</li>
+            <li>Visualizar las tablas de cada método.</li>
+            <li>Comparación los resultados obtenidos.</li>
+            <li>Presentación conclusiones.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- PARTE 3 -->
+<section class="price-scenario">
+    <h3 class="scenario-title">
+        Escenario de Simulación: Variación del Precio de la Papa
+    </h3>
+    <div class="price-cards">
+        <div class="price-card color-green">
+            <span class="day">Día 1</span><span class="price">8 Bs</span>
+        </div>
+        <div class="price-card color-blue">
+            <span class="day">Día 5</span><span class="price">10 Bs</span>
+        </div>
+        <div class="price-card color-yellow">
+            <span class="day">Día 10</span> <span class="price">13 Bs</span>
+        </div>
+        <div class="price-card color-orange">
+            <span class="day">Día 15</span><span class="price">16 Bs</span>
+        </div>
+        <div class="price-card color-red">
+            <span class="day">Día 20</span><span class="price">19 Bs</span>
+        </div>
+        <div class="price-card color-purple">
+            <span class="day">Día 30</span><span class="price">22 Bs</span>
+        </div>
+    </div>
+</section>
+
+    <!-- FORMULARIO -->
+    <div class="pc-card">
+        <h3>Datos de entrada (Modificable)</h3>
+        <div class="pc-controls">
+            <button id="pC-add-row" class="btn-green">Agregar dato </button>
+            <button id="pC-reset" class="btn-light">Restaurar ejemplo</button>
+        </div>
+        <div class="table-wrapper">
+            <table id="pC-data-table" class="pc-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Día (x)</th>
+                        <th>Precio Bs (y)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="pc-eval">
+            <label>
+                Día a estimar:
+            </label>
+            <input type="number"id="pC-xeval" placeholder="Ej. 12"  />
+        </div>
+        <div style="margin-top:1rem">
+            <button id="pC-run"class="btn-main" > Ejecutar simulación
+            </button>
+        </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div id="pC-results" class="pc-results">
+        <!-- CARDS -->
+        <div class="pc-results-grid">
+
+            <div class="result-card">
+                <span>Lagrange</span> <strong id="pC-r-lag">—</strong>
+            </div>
+            <div class="result-card">
+                <span>Newton</span><strong id="pC-r-newt">—</strong>
+            </div>
+            <div class="result-card">
+                <span>Spline</span><strong id="pC-r-spl">—</strong>
+            </div>
+            <div class="result-card">
+                <span>Día evaluado</span><strong id="pC-r-day">—</strong>
+            </div>
+            <div class="result-card">
+                <span>Diferencia</span><strong id="pC-r-diff">—</strong>
+            </div>
+        </div>
+
+        <!-- GRAFICO PRINCIPAL -->
+        <div class="pc-card">
+            <h3>Curva interpolada de precios</h3>
+            <div class="chart-box">
+                <canvas id="pC-chart-main"></canvas>
+            </div>
+        </div>
+
+        <!-- SPLINES -->
+        <div class="pc-card">
+            <h3>Tramos de Splines Cúbicos</h3>
+            <div class="chart-box">
+                <canvas id="pC-chart-spline"></canvas>
+            </div>
+        </div>
+
+        <!-- ERRORES -->
+        <div class="pc-card">
+            <h3>Error en los nodos conocidos </h3>
+            <div class="chart-box">
+                <canvas id="pC-chart-error"></canvas>
+            </div>
+        </div>
+
+        <!-- BOTONES SELECTOR DE TABLA -->
+        <div class="pC-table-tabs">
+        <span class="pC-table-tabs-label">Ver desarrollo:</span>
+        <button class="pC-table-tab active" data-table="lag">Lagrange</button>
+        <button class="pC-table-tab" data-table="dd">Newton</button>
+        <button class="pC-table-tab" data-table="spline">Spline Cúbico</button>
+        </div>
+
+        <!-- LAGRANGE -->
+        <div class="pC-table-panel active" id="pC-panel-lag">
+        <div class="pc-card">
+            <h3>Tabla de bases de Lagrange</h3>
+            <div class="table-wrapper">
+            <table id="pC-lag-table" class="pc-table"></table>
+            </div>
+        </div>
+        </div>
+
+        <!-- NEWTON -->
+        <div class="pC-table-panel" id="pC-panel-dd">
+        <div class="pc-card">
+            <h3>Newton — Tabla de diferencias divididas</h3>
+            <div class="table-wrapper">
+            <table id="pC-dd-table" class="pc-table"></table>
+            </div>
+        </div>
+        </div>
+
+        <!-- SPLINE -->
+        <div class="pC-table-panel" id="pC-panel-spline">
+        <div class="pc-card">
+            <h3>Coeficientes de Splines Cúbicos</h3>
+            <div class="table-wrapper">
+            <table id="pC-spline-table" class="pc-table"></table>
+            </div>
+        </div>
+        </div>
+        <!-- INTERPRETACIÓN -->
+        <div class="pc-card">
+            <h3>Interpretación de resultados</h3>
+            <h5>(Las preguntas de análisis se encuentran en los botones)</h5>
+            <div id="pC-interp"></div>
+        </div>
+    </div>
+
+</section>
+
+<hr class="divider"/>
+<footer class="footer">
+  Simulación Numérica · Métodos Numéricos · Carrera de Informática · 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/navbar.js"></script>
+<script src="../js/parteC.js"></script>
+</body>
+</html>
+
+
+
